@@ -121,6 +121,13 @@ namespace System.CommandLine
         /// </summary>
         /// <param name="argument">The argument for which to get a value.</param>
         /// <returns>The parsed value or a configured default.</returns>
+        /// <migration changed-in="2.0.0" replaces="model-bound handler parameters"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   In the beta, handler parameters were automatically bound to options/arguments via SetHandler.
+        ///   In 2.0 GA, call parseResult.GetValue(option) or parseResult.GetValue(argument) explicitly
+        ///   inside the action delegate passed to SetAction.
+        /// </migration>
+        /// <seealso href="../../samples/ActionHandling.cs" region="GetValue"/>
         public T? GetValue<T>(Argument<T> argument)
             => RootCommandResult.GetValue(argument);
 
@@ -129,6 +136,12 @@ namespace System.CommandLine
         /// </summary>
         /// <param name="option">The option for which to get a value.</param>
         /// <returns>The parsed value or a configured default.</returns>
+        /// <migration changed-in="2.0.0" replaces="model-bound handler parameters"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   In the beta, handler parameters were automatically bound to options/arguments via SetHandler.
+        ///   In 2.0 GA, call parseResult.GetValue(option) explicitly inside the action delegate passed to SetAction.
+        /// </migration>
+        /// <seealso href="../../samples/ActionHandling.cs" region="GetValue"/>
         public T? GetValue<T>(Option<T> option)
             => RootCommandResult.GetValue(option);
 
@@ -275,6 +288,12 @@ namespace System.CommandLine
         /// <param name="configuration">The configuration used to define invocation behaviors.</param>
         /// <param name="cancellationToken">A token that can be used to cancel an invocation.</param>
         /// <returns>A task whose result can be used as a process exit code.</returns>
+        /// <migration changed-in="2.0.0" replaces="RootCommand.InvokeAsync"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   In the beta, invocation was done via await RootCommand.InvokeAsync(args).
+        ///   In 2.0 GA, first parse with command.Parse(args), then call .InvokeAsync() on the ParseResult.
+        /// </migration>
+        /// <seealso href="../../samples/Invocation.cs" region="ParseAndInvokeAsync"/>
         public Task<int> InvokeAsync(
             InvocationConfiguration? configuration = null,
             CancellationToken cancellationToken = default)
@@ -292,6 +311,12 @@ namespace System.CommandLine
         /// </summary>
         /// <param name="configuration">The configuration used to define invocation behaviors.</param>
         /// <returns>A value that can be used as a process exit code.</returns>
+        /// <migration changed-in="2.0.0" replaces="RootCommand.InvokeAsync"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   In the beta, invocation was done via RootCommand.InvokeAsync(args).
+        ///   In 2.0 GA, first parse with command.Parse(args), then call .Invoke() on the ParseResult.
+        /// </migration>
+        /// <seealso href="../../samples/Invocation.cs" region="ParseAndInvoke"/>
         public int Invoke(InvocationConfiguration? configuration = null)
         {
             var useAsync = false;

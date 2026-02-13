@@ -7,6 +7,14 @@ namespace System.CommandLine
 {
     /// <inheritdoc cref="Option" />
     /// <typeparam name="T">The <see cref="System.Type"/> that the option's arguments are expected to be parsed as.</typeparam>
+    /// <migration changed-in="2.0.0" replaces="Option(string, description, getDefaultValue, ...)"
+    ///           compared-to-version="2.0.0-beta4.22272.1">
+    ///   Constructor now takes positional alias params instead of named parameters for description
+    ///   and getDefaultValue.  Use property initializers for Description and DefaultValueFactory.
+    ///   Example: new Option&lt;string&gt;("--name", "-n") { Description = "...", DefaultValueFactory = _ => "default" }
+    /// </migration>
+    /// <seealso href="../../samples/CommandSetup.cs" region="OptionWithAliases"/>
+    /// <seealso href="../../samples/CommandSetup.cs" region="OptionWithDefault"/>
     public class Option<T> : Option
     {
         internal readonly Argument<T> _argument;

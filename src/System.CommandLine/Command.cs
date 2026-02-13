@@ -107,6 +107,12 @@ namespace System.CommandLine
         /// <summary>
         /// Sets a synchronous action to be run when the command is invoked.
         /// </summary>
+        /// <migration changed-in="2.0.0" replaces="Handler.SetHandler"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   Replaces the Handler property and SetHandler extension methods.
+        ///   Instead of model-binding handler parameters, use ParseResult.GetValue() to extract values.
+        /// </migration>
+        /// <seealso href="../../samples/ActionHandling.cs" region="SyncAction"/>
         public void SetAction(Action<ParseResult> action)
         {
             if (action is null)
@@ -138,6 +144,12 @@ namespace System.CommandLine
         /// <summary>
         /// Sets an asynchronous action to be run when the command is invoked.
         /// </summary>
+        /// <migration changed-in="2.0.0" replaces="Handler.SetHandler"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   Replaces the async Handler.SetHandler pattern.
+        ///   The action receives a ParseResult and CancellationToken; use ParseResult.GetValue() for values.
+        /// </migration>
+        /// <seealso href="../../samples/ActionHandling.cs" region="AsyncAction"/>
         public void SetAction(Func<ParseResult, CancellationToken, Task> action)
         {
             if (action is null)
@@ -217,18 +229,33 @@ namespace System.CommandLine
         /// Adds a <see cref="Argument"/> to the command.
         /// </summary>
         /// <param name="argument">The option to add to the command.</param>
+        /// <migration changed-in="2.0.0" replaces="AddArgument"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   Replaces AddArgument(). Use command.Add(argument) or collection initializer syntax.
+        /// </migration>
+        /// <seealso href="../../samples/CommandSetup.cs" region="AddToCommand"/>
         public void Add(Argument argument) =>  Arguments.Add(argument);
 
         /// <summary>
         /// Adds an <see cref="Option"/> to the command.
         /// </summary>
         /// <param name="option">The option to add to the command.</param>
+        /// <migration changed-in="2.0.0" replaces="AddOption"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   Replaces AddOption(). Use command.Add(option) or collection initializer syntax.
+        /// </migration>
+        /// <seealso href="../../samples/CommandSetup.cs" region="AddToCommand"/>
         public void Add(Option option) =>  Options.Add(option);
 
         /// <summary>
         /// Adds a <see cref="Command"/> to the command.
         /// </summary>
         /// <param name="command">The Command to add to the command.</param>
+        /// <migration changed-in="2.0.0" replaces="AddCommand"
+        ///           compared-to-version="2.0.0-beta4.22272.1">
+        ///   Replaces AddCommand(). Use command.Add(subcommand) or collection initializer syntax.
+        /// </migration>
+        /// <seealso href="../../samples/CommandSetup.cs" region="AddToCommand"/>
         public void Add(Command command) => Subcommands.Add(command);
 
         /// <summary>

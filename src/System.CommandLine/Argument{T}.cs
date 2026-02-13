@@ -7,6 +7,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace System.CommandLine
 {
     /// <inheritdoc cref="Argument" />
+    /// <migration changed-in="2.0.0" replaces="Argument(string name, string description)"
+    ///           compared-to-version="2.0.0-beta4.22272.1">
+    ///   The two-parameter constructor (name, description) was removed.
+    ///   Use the single-parameter constructor and set Description via a property initializer.
+    ///   Example: new Argument&lt;string&gt;("file") { Description = "The file to process" }
+    /// </migration>
+    /// <seealso href="../../samples/CommandSetup.cs" region="ArgumentSetup"/>
     public class Argument<T> : Argument
     {
         private Func<ArgumentResult, T?>? _customParser;
